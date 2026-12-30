@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dual-Calendar Student &amp; Leader Organizer</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Leader Dual Calendar</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f8fafc;
       --surface: #ffffff;
-      --border: #dce1e8;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
+      --border: #e2e8f0;
       --school: #2563eb;
-      --school-bg: #dbeafe;
+      --school-bg: #eff6ff;
       --leader: #d97706;
-      --leader-bg: #fef3c7;
+      --leader-bg: #fffbeb;
       --danger: #dc2626;
       --radius: 8px;
     }
@@ -27,53 +27,48 @@
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
-      padding: 24px;
       line-height: 1.5;
-    }
-
-    .app {
-      max-width: 1180px;
+      padding: 20px;
+      max-width: 1200px;
       margin: 0 auto;
     }
 
     header {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 20px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
 
-    .brand h1 {
-      font-size: 1.4rem;
+    header h1 {
+      font-size: 1.5rem;
       font-weight: 700;
     }
 
-    .brand p {
+    .subtitle {
       font-size: 0.875rem;
       color: var(--muted);
     }
 
-    .filter-group {
+    .controls-bar {
       display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .filter-group,
+    .backup-group {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
-    
-    .backup-group {
-   display: flex;
-   gap: 8px;
- }
-
- @media print {
-   .backup-group {
-     display: none !important;
-   }
- }
 
     button {
       font-family: inherit;
@@ -91,27 +86,107 @@
       background: #f1f5f9;
     }
 
-    .filter-btn.active[data-filter="all"] {
+    button.active {
       background: var(--text);
       color: #fff;
       border-color: var(--text);
     }
 
-    .filter-btn.active[data-filter="school"] {
+    button.active[data-filter="school"] {
       background: var(--school);
-      color: #fff;
       border-color: var(--school);
     }
 
-    .filter-btn.active[data-filter="leader"] {
+    button.active[data-filter="leader"] {
       background: var(--leader);
-      color: #fff;
       border-color: var(--leader);
+    }
+
+    button.primary {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    button.primary:hover {
+      opacity: 0.9;
+    }
+
+    button.danger {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    button.small {
+      font-size: 0.75rem;
+      padding: 4px 8px;
+    }
+
+    .today-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .strip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .strip-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .strip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .strip-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      border-left: 3px solid var(--border);
+    }
+
+    .strip-item.school {
+      border-left-color: var(--school);
+    }
+
+    .strip-item.leader {
+      border-left-color: var(--leader);
+    }
+
+    .strip-empty {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .countdown-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      margin-left: 8px;
     }
 
     .layout {
       display: grid;
-      grid-template-columns: 1fr 340px;
+      grid-template-columns: 1fr 360px;
       gap: 20px;
       align-items: start;
     }
@@ -120,14 +195,14 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px;
     }
 
     .calendar-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      justify-content: space-between;
+      margin-bottom: 14px;
     }
 
     .calendar-header h2 {
@@ -135,20 +210,25 @@
       font-weight: 700;
     }
 
+    .nav-group {
+      display: flex;
+      gap: 6px;
+    }
+
     .weekdays,
-    .days-grid {
+    .calendar-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 6px;
     }
 
     .weekday {
-      text-align: center;
       font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--muted);
-      padding-bottom: 6px;
+      text-align: center;
+      padding: 6px 0;
     }
 
     .day-cell {
@@ -156,15 +236,15 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 6px;
-      cursor: pointer;
+      background: var(--surface);
       display: flex;
       flex-direction: column;
       gap: 4px;
-      background: var(--surface);
+      cursor: pointer;
     }
 
     .day-cell:hover {
-      border-color: #94a3b8;
+      background: #f8fafc;
     }
 
     .day-cell.empty {
@@ -178,32 +258,6 @@
       outline-offset: -1px;
     }
 
-    .day-cell.today .day-number {
-      background: var(--text);
-      color: #fff;
-      border-radius: 4px;
-      padding: 1px 6px;
-    }
-
-    .day-number {
-      font-size: 0.8rem;
-      font-weight: 600;
-      align-self: flex-start;
-    }
-
-    .conflict-badge {
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--danger);
-      background: #fee2e2;
-      border: 1px solid #fecaca;
-      border-radius: 4px;
-      padding: 1px 4px;
-      align-self: flex-end;
-      margin-left: auto;
-    }
-
     .day-header-row {
       display: flex;
       align-items: center;
@@ -211,18 +265,28 @@
       width: 100%;
     }
 
-    .conflict-banner {
+    .day-number {
       font-size: 0.8rem;
       font-weight: 600;
-      color: var(--danger);
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: 6px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
     }
 
-    .event-pill {
+    .day-cell.today .day-number {
+      background: var(--text);
+      color: #fff;
+      border-radius: 4px;
+      padding: 1px 6px;
+    }
+
+    .conflict-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--danger);
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      border-radius: 4px;
+      padding: 1px 4px;
+    }
 
     .event-pill {
       font-size: 0.72rem;
@@ -237,16 +301,18 @@
     .event-pill.school {
       background: var(--school-bg);
       color: var(--school);
+      border-left: 3px solid var(--school);
     }
 
     .event-pill.leader {
       background: var(--leader-bg);
-      color: #92400e;
+      color: var(--leader);
+      border-left: 3px solid var(--leader);
     }
 
     .event-pill.completed {
       text-decoration: line-through;
-      opacity: 0.55;
+      opacity: 0.6;
     }
 
     .sidebar-section {
@@ -258,9 +324,121 @@
     }
 
     .sidebar-section h3 {
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 700;
       margin-bottom: 10px;
+    }
+
+    .conflict-banner {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--danger);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+
+    .agenda-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .event-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      background: var(--surface);
+    }
+
+    .event-card.school {
+      border-left-color: var(--school);
+    }
+
+    .event-card.leader {
+      border-left-color: var(--leader);
+    }
+
+    .event-card.completed .event-card-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .event-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .event-card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .event-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .event-notes {
+      font-size: 0.82rem;
+      color: var(--text);
+      margin-bottom: 8px;
+      white-space: pre-wrap;
+    }
+
+    .checklist-box {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin: 8px 0;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+
+    .checklist-item label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .checklist-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .checklist-add-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .checklist-add-row input {
+      flex: 1;
+      font-size: 0.78rem;
+      padding: 4px 6px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .event-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
     }
 
     .form-group {
@@ -269,258 +447,201 @@
 
     .form-group label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: var(--muted);
       margin-bottom: 4px;
+      color: var(--text);
     }
 
-    input[type="text"],
-    input[type="date"],
-    select,
-    textarea {
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
       width: 100%;
       font-family: inherit;
       font-size: 0.875rem;
       padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 6px;
-      color: var(--text);
       background: var(--surface);
+      color: var(--text);
     }
 
-    textarea {
+    .form-group textarea {
       resize: vertical;
       min-height: 60px;
     }
 
-    .btn-primary {
-      width: 100%;
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
-
-    .btn-primary:hover {
-      background: #334155;
-    }
-
-    .agenda-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .agenda-item {
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--text);
-      border-radius: 6px;
-      padding: 10px;
-    }
-
-    .agenda-item.school {
-      border-left-color: var(--school);
-    }
-
-    .agenda-item.leader {
-      border-left-color: var(--leader);
-    }
-
-    .agenda-item.completed .agenda-title {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .agenda-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .agenda-meta {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .agenda-notes {
-      font-size: 0.8rem;
-      margin-top: 6px;
-      color: var(--text);
-    }
-
-    .agenda-actions {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .agenda-actions button {
-      font-size: 0.75rem;
-      padding: 4px 8px;
-    }
-
-    .btn-delete {
-      color: var(--danger);
-      border-color: #fecaca;
-    }
-
-    .btn-delete:hover {
-      background: #fef2f2;
-    }
-
-    .empty-msg {
+    .empty-state {
       font-size: 0.85rem;
       color: var(--muted);
-      font-style: italic;
+      padding: 8px 0;
     }
 
-    .error-msg {
-      font-size: 0.8rem;
-      color: var(--danger);
-      margin-bottom: 8px;
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .today-strip {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media print {
+      .backup-group,
+      .filter-group,
+      .nav-group,
+      .event-actions,
+      .checklist-add-row,
+      #event-form-section {
+        display: none !important;
+      }
       body {
         background: #fff;
         padding: 0;
       }
-      .filter-group,
-      .calendar-header button,
-      #event-form-section,
-      .agenda-actions {
-        display: none !important;
-      }
-      .layout {
-        grid-template-columns: 1fr;
-      }
-      .panel {
-        border: none;
-        padding: 0;
-      }
-      .event-pill.school,
-      .event-pill.leader {
-        background: none;
-        color: #000;
-        border: 1px solid #000;
+      .panel,
+      .strip-card {
+        border-color: #cbd5e1;
       }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div class="brand">
-        <h1>Dual-Calendar Student &amp; Leader Organizer</h1>
-        <p>Separate academic deadlines from student leadership commitments.</p>
+  <header>
+    <div>
+      <h1>Student Leader Dual Calendar</h1>
+      <div class="subtitle">Academic schedules and student leadership commitments</div>
+    </div>
+    <div class="controls-bar">
+      <div class="filter-group" role="group" aria-label="Category filter">
+        <button type="button" class="active" data-filter="all">All</button>
+        <button type="button" data-filter="school">School</button>
+        <button type="button" data-filter="leader">Student Leader</button>
       </div>
-      <div class="filter-group" role="group" aria-label="Calendar Filter">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="school">School</button>
-        <button class="filter-btn" data-filter="leader">Student Leader</button>
+      <div class="backup-group">
+        <button type="button" id="export-json">Export JSON</button>
+        <button type="button" id="import-json-btn">Import JSON</button>
+        <input type="file" id="import-json-input" accept="application/json" style="display: none;">
+        <button type="button" id="export-ics">Export .ics</button>
+        <button type="button" id="print-btn">Print</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="today-strip" aria-label="Today and upcoming countdowns">
+    <div class="strip-card">
+      <div class="strip-title">Today's Schedule</div>
+      <div id="today-list" class="strip-list"></div>
+    </div>
+    <div class="strip-card">
+      <div class="strip-title">Top 3 Upcoming Countdowns</div>
+      <div id="countdown-list" class="strip-list"></div>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="panel" aria-label="Monthly calendar">
+      <div class="calendar-header">
+        <h2 id="month-label"></h2>
+        <div class="nav-group">
+          <button type="button" id="prev-month">Prev</button>
+          <button type="button" id="today-btn">Today</button>
+          <button type="button" id="next-month">Next</button>
+        </div>
+      </div>
+      <div class="weekdays">
+        <div class="weekday">Sun</div>
+        <div class="weekday">Mon</div>
+        <div class="weekday">Tue</div>
+        <div class="weekday">Wed</div>
+        <div class="weekday">Thu</div>
+        <div class="weekday">Fri</div>
+        <div class="weekday">Sat</div>
+      </div>
+      <div id="calendar-grid" class="calendar-grid"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="sidebar-section">
+        <h3 id="agenda-title">Selected Date</h3>
+        <div id="agenda-list" class="agenda-list"></div>
       </div>
 
-      <div class="backup-group" role="group" aria-label="Data Backup">
-        <button id="export-json" type="button">Export JSON</button>
-        <button id="import-json-btn" type="button">Import JSON</button>
-        <input id="import-json-input" type="file" accept=".json,application/json" hidden />
+      <div class="sidebar-section" id="event-form-section">
+        <h3>Add Event</h3>
+        <form id="event-form">
+          <div class="form-group">
+            <label for="event-title">Title</label>
+            <input type="text" id="event-title" required placeholder="e.g., IT Midterm or Council Sync">
+          </div>
+          <div class="form-group">
+            <label for="event-date">Date</label>
+            <input type="date" id="event-date" required>
+          </div>
+          <div class="form-group">
+            <label for="event-category">Category</label>
+            <select id="event-category">
+              <option value="school">School</option>
+              <option value="leader">Student Leader</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="event-priority">Priority</label>
+            <select id="event-priority">
+              <option value="normal">Normal</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="event-recurrence">Recurrence</label>
+            <select id="event-recurrence">
+              <option value="none">None (One-time)</option>
+              <option value="weekly">Weekly</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="event-notes">Notes (optional)</label>
+            <textarea id="event-notes" placeholder="Room, agenda items, or reminders"></textarea>
+          </div>
+          <button type="submit" class="primary" style="width: 100%;">Add Event</button>
+        </form>
       </div>
-      
-    </header>
-
-    <main class="layout">
-      <section class="panel" aria-label="Monthly Calendar">
-        <div class="calendar-header">
-          <button id="prev-month" type="button">&larr; Prev</button>
-          <h2 id="month-label">Month Year</h2>
-          <button id="next-month" type="button">Next &rarr;</button>
-        </div>
-        <div class="weekdays">
-          <div class="weekday">Sun</div>
-          <div class="weekday">Mon</div>
-          <div class="weekday">Tue</div>
-          <div class="weekday">Wed</div>
-          <div class="weekday">Thu</div>
-          <div class="weekday">Fri</div>
-          <div class="weekday">Sat</div>
-        </div>
-        <div id="calendar-grid" class="days-grid"></div>
-      </section>
-
-      <aside class="panel">
-        <div class="sidebar-section" id="event-form-section">
-          <h3>Add Event</h3>
-          <div id="form-error" class="error-msg" hidden></div>
-          <form id="event-form" novalidate>
-            <div class="form-group">
-              <label for="event-title">Title</label>
-              <input id="event-title" type="text" placeholder="e.g., Midterm Examination" required />
-            </div>
-            <div class="form-group">
-              <label for="event-date">Date</label>
-              <input id="event-date" type="date" required />
-            </div>
-            <div class="form-group">
-              <label for="event-category">Calendar</label>
-              <select id="event-category">
-                <option value="school">School (Academic)</option>
-                <option value="leader">Student Leader (Council / Org)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="event-priority">Priority</label>
-              <select id="event-priority">
-                <option value="normal">Normal</option>
-                <option value="high">High</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="event-notes">Notes (optional)</label>
-              <textarea id="event-notes" placeholder="Room, checklist, or reminder"></textarea>
-            </div>
-            <button type="submit" class="btn-primary">Save Event</button>
-          </form>
-        </div>
-
-        <div class="sidebar-section">
-          <h3 id="agenda-heading">Selected Day</h3>
-          <div id="agenda-list" class="agenda-list"></div>
-        </div>
-      </aside>
-    </main>
-  </div>
+    </aside>
+  </main>
 
   <script>
     (function () {
       const STORAGE_KEY = "dual_calendar_events_v1";
 
       let events = loadEvents();
-      let activeFilter = "all";
-      const today = new Date();
-      let currentYear = today.getFullYear();
-      let currentMonth = today.getMonth();
-      let selectedDate = formatDate(today);
+      let currentFilter = "all";
+      const now = new Date();
+      let viewYear = now.getFullYear();
+      let viewMonth = now.getMonth();
+      let selectedDate = formatDate(now);
 
       const monthLabel = document.getElementById("month-label");
       const calendarGrid = document.getElementById("calendar-grid");
-      const agendaHeading = document.getElementById("agenda-heading");
+      const agendaTitle = document.getElementById("agenda-title");
       const agendaList = document.getElementById("agenda-list");
-      const form = document.getElementById("event-form");
-      const formError = document.getElementById("form-error");
-      const titleInput = document.getElementById("event-title");
-      const dateInput = document.getElementById("event-date");
-      const categoryInput = document.getElementById("event-category");
-      const priorityInput = document.getElementById("event-priority");
-      const notesInput = document.getElementById("event-notes");
-      const filterButtons = document.querySelectorAll(".filter-btn");
+      const eventForm = document.getElementById("event-form");
+      const eventDateInput = document.getElementById("event-date");
+      const todayList = document.getElementById("today-list");
+      const countdownList = document.getElementById("countdown-list");
 
-      dateInput.value = selectedDate;
+      eventDateInput.value = selectedDate;
 
-      function formatDate(dateObj) {
-        const y = dateObj.getFullYear();
-        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-        const d = String(dateObj.getDate()).padStart(2, "0");
-        return `${y}-${m}-${d}`;
+      function formatDate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function parseDateStr(str) {
+        const parts = str.split("-").map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
       }
 
       function loadEvents() {
@@ -538,76 +659,164 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
       }
 
-function hasConflictOnDate(dateStr) {
-     const dayAll = events.filter(function (evt) {
-       return evt.date === dateStr;
-     });
-     const hasSchool = dayAll.some(function (evt) { return evt.category === "school"; });
-     const hasLeader = dayAll.some(function (evt) { return evt.category === "leader"; });
-     return hasSchool && hasLeader;
-   }
-      
+      function eventOccursOnDate(evt, targetDateStr) {
+        if (evt.date === targetDateStr) return true;
+        if (evt.recurrence === "weekly" && targetDateStr > evt.date) {
+          const start = parseDateStr(evt.date);
+          const target = parseDateStr(targetDateStr);
+          const diffDays = Math.round((target.getTime() - start.getTime()) / 86400000);
+          return diffDays > 0 && diffDays % 7 === 0;
+        }
+        return false;
+      }
+
+      function hasConflictOnDate(dateStr) {
+        const dayAll = events.filter(function (evt) {
+          return eventOccursOnDate(evt, dateStr);
+        });
+        const hasSchool = dayAll.some(function (evt) { return evt.category === "school"; });
+        const hasLeader = dayAll.some(function (evt) { return evt.category === "leader"; });
+        return hasSchool && hasLeader;
+      }
+
       function getFilteredEventsForDate(dateStr) {
         return events.filter(function (evt) {
-          if (evt.date !== dateStr) return false;
-          if (activeFilter === "all") return true;
-          return evt.category === activeFilter;
+          if (!eventOccursOnDate(evt, dateStr)) return false;
+          if (currentFilter !== "all" && evt.category !== currentFilter) return false;
+          return true;
         });
       }
 
-      function renderCalendar() {
-        calendarGrid.textContent = "";
-        const monthDate = new Date(currentYear, currentMonth, 1);
-        monthLabel.textContent = monthDate.toLocaleDateString("en-US", {
-          month: "long",
-          year: "numeric"
+      function getNextOccurrence(evt, todayStr) {
+        if (evt.date >= todayStr) return evt.date;
+        if (evt.recurrence === "weekly") {
+          const start = parseDateStr(evt.date);
+          const today = parseDateStr(todayStr);
+          const diffDays = Math.round((today.getTime() - start.getTime()) / 86400000);
+          const remainder = diffDays % 7;
+          const daysToAdd = remainder === 0 ? 0 : 7 - remainder;
+          const next = new Date(today.getFullYear(), today.getMonth(), today.getDate() + daysToAdd);
+          return formatDate(next);
+        }
+        return null;
+      }
+
+      function renderTodayStrip() {
+        const today = new Date();
+        const todayStr = formatDate(today);
+        const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+
+        todayList.textContent = "";
+        const todayEvents = events.filter(function (evt) {
+          return eventOccursOnDate(evt, todayStr);
         });
 
-        const firstDayOfWeek = monthDate.getDay();
-        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        if (todayEvents.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "strip-empty";
+          empty.textContent = "No events scheduled for today.";
+          todayList.appendChild(empty);
+        } else {
+          todayEvents.forEach(function (evt) {
+            const row = document.createElement("div");
+            row.className = "strip-item " + evt.category;
+            const title = document.createElement("span");
+            title.textContent = evt.title + (evt.completed ? " (Done)" : "");
+            row.appendChild(title);
+            todayList.appendChild(row);
+          });
+        }
+
+        countdownList.textContent = "";
+        const upcoming = events
+          .filter(function (evt) { return !evt.completed; })
+          .map(function (evt) {
+            return { evt: evt, nextDate: getNextOccurrence(evt, todayStr) };
+          })
+          .filter(function (item) { return item.nextDate !== null; })
+          .sort(function (a, b) { return a.nextDate.localeCompare(b.nextDate); })
+          .slice(0, 3);
+
+        if (upcoming.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "strip-empty";
+          empty.textContent = "No upcoming incomplete events.";
+          countdownList.appendChild(empty);
+        } else {
+          upcoming.forEach(function (item) {
+            const evtTime = parseDateStr(item.nextDate).getTime();
+            const diffDays = Math.round((evtTime - todayStart) / 86400000);
+            const label = diffDays === 0 ? "Today" : diffDays === 1 ? "Tomorrow" : "In " + diffDays + " days";
+
+            const row = document.createElement("div");
+            row.className = "strip-item " + item.evt.category;
+
+            const title = document.createElement("span");
+            title.textContent = item.evt.title;
+            const tag = document.createElement("span");
+            tag.className = "countdown-tag";
+            tag.textContent = label;
+
+            row.appendChild(title);
+            row.appendChild(tag);
+            countdownList.appendChild(row);
+          });
+        }
+      }
+
+      function renderCalendar() {
+        const firstDay = new Date(viewYear, viewMonth, 1);
+        const monthName = firstDay.toLocaleString("default", { month: "long", year: "numeric" });
+        monthLabel.textContent = monthName;
+
+        calendarGrid.textContent = "";
+        const startWeekday = firstDay.getDay();
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
         const todayStr = formatDate(new Date());
 
-        for (let i = 0; i < firstDayOfWeek; i++) {
+        for (let i = 0; i < startWeekday; i++) {
           const emptyCell = document.createElement("div");
           emptyCell.className = "day-cell empty";
           calendarGrid.appendChild(emptyCell);
         }
 
         for (let day = 1; day <= daysInMonth; day++) {
-          const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const dateObj = new Date(viewYear, viewMonth, day);
+          const dateStr = formatDate(dateObj);
           const cell = document.createElement("div");
           cell.className = "day-cell";
           if (dateStr === todayStr) cell.classList.add("today");
           if (dateStr === selectedDate) cell.classList.add("selected");
 
-         const headerRow = document.createElement("div");
-       headerRow.className = "day-header-row";
+          const headerRow = document.createElement("div");
+          headerRow.className = "day-header-row";
 
-       const dayNum = document.createElement("div");
-       dayNum.className = "day-number";
-       dayNum.textContent = String(day);
-       headerRow.appendChild(dayNum);
+          const dayNum = document.createElement("div");
+          dayNum.className = "day-number";
+          dayNum.textContent = String(day);
+          headerRow.appendChild(dayNum);
 
-       if (hasConflictOnDate(dateStr)) {
-         const badge = document.createElement("span");
-         badge.className = "conflict-badge";
-         badge.textContent = "Conflict";
-         headerRow.appendChild(badge);
-       }
+          if (hasConflictOnDate(dateStr)) {
+            const badge = document.createElement("span");
+            badge.className = "conflict-badge";
+            badge.textContent = "Conflict";
+            headerRow.appendChild(badge);
+          }
 
-       cell.appendChild(headerRow);
+          cell.appendChild(headerRow);
 
           const dayEvents = getFilteredEventsForDate(dateStr);
           dayEvents.forEach(function (evt) {
             const pill = document.createElement("div");
-            pill.className = `event-pill ${evt.category}${evt.completed ? " completed" : ""}`;
+            pill.className = "event-pill " + evt.category + (evt.completed ? " completed" : "");
             pill.textContent = evt.title;
+            pill.title = evt.title;
             cell.appendChild(pill);
           });
 
           cell.addEventListener("click", function () {
             selectedDate = dateStr;
-            dateInput.value = dateStr;
+            eventDateInput.value = dateStr;
             renderCalendar();
             renderAgenda();
           });
@@ -617,149 +826,222 @@ function hasConflictOnDate(dateStr) {
       }
 
       function renderAgenda() {
-        agendaHeading.textContent = `Agenda for ${selectedDate}`;
+        agendaTitle.textContent = "Agenda: " + selectedDate;
         agendaList.textContent = "";
-if (hasConflictOnDate(selectedDate)) {
-       const banner = document.createElement("div");
-       banner.className = "conflict-banner";
-       banner.textContent = "Schedule conflict: this date has both School and Student Leader events.";
-       agendaList.appendChild(banner);
-     }
-        
+
+        if (hasConflictOnDate(selectedDate)) {
+          const banner = document.createElement("div");
+          banner.className = "conflict-banner";
+          banner.textContent = "Schedule conflict: this date has both School and Student Leader events.";
+          agendaList.appendChild(banner);
+        }
 
         const dayEvents = getFilteredEventsForDate(selectedDate);
         if (dayEvents.length === 0) {
-          const empty = document.createElement("p");
-          empty.className = "empty-msg";
-          empty.textContent = "No events scheduled for this view on this date.";
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "No events scheduled for this date.";
           agendaList.appendChild(empty);
           return;
         }
 
         dayEvents.forEach(function (evt) {
           const card = document.createElement("div");
-          card.className = `agenda-item ${evt.category}${evt.completed ? " completed" : ""}`;
+          card.className = "event-card " + evt.category + (evt.completed ? " completed" : "");
+
+          const header = document.createElement("div");
+          header.className = "event-card-header";
 
           const title = document.createElement("div");
-          title.className = "agenda-title";
+          title.className = "event-card-title";
           title.textContent = evt.title;
-          card.appendChild(title);
+          header.appendChild(title);
+          card.appendChild(header);
 
           const meta = document.createElement("div");
-          meta.className = "agenda-meta";
+          meta.className = "event-meta";
           const catLabel = evt.category === "school" ? "School" : "Student Leader";
-          const priLabel = evt.priority === "high" ? "High Priority" : "Normal";
-          meta.textContent = `${catLabel} • ${priLabel}`;
+          const recLabel = evt.recurrence === "weekly" ? " | Weekly" : "";
+          meta.textContent = `${catLabel} | Priority: ${evt.priority || "normal"}${recLabel}`;
           card.appendChild(meta);
 
           if (evt.notes) {
             const notes = document.createElement("div");
-            notes.className = "agenda-notes";
+            notes.className = "event-notes";
             notes.textContent = evt.notes;
             card.appendChild(notes);
           }
 
+          const checklistBox = document.createElement("div");
+          checklistBox.className = "checklist-box";
+          const items = Array.isArray(evt.checklist) ? evt.checklist : [];
+
+          items.forEach(function (step, idx) {
+            const row = document.createElement("div");
+            row.className = "checklist-item" + (step.done ? " done" : "");
+
+            const label = document.createElement("label");
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = Boolean(step.done);
+            checkbox.addEventListener("change", function () {
+              evt.checklist[idx].done = checkbox.checked;
+              saveEvents();
+              renderAgenda();
+            });
+
+            const span = document.createElement("span");
+            span.textContent = step.text;
+            label.appendChild(checkbox);
+            label.appendChild(span);
+
+            const delStepBtn = document.createElement("button");
+            delStepBtn.type = "button";
+            delStepBtn.className = "small";
+            delStepBtn.textContent = "x";
+            delStepBtn.addEventListener("click", function () {
+              evt.checklist.splice(idx, 1);
+              saveEvents();
+              renderAgenda();
+            });
+
+            row.appendChild(label);
+            row.appendChild(delStepBtn);
+            checklistBox.appendChild(row);
+          });
+
+          const addStepRow = document.createElement("div");
+          addStepRow.className = "checklist-add-row";
+          const stepInput = document.createElement("input");
+          stepInput.type = "text";
+          stepInput.placeholder = "Add sub-task...";
+          const addStepBtn = document.createElement("button");
+          addStepBtn.type = "button";
+          addStepBtn.className = "small";
+          addStepBtn.textContent = "Add";
+          addStepBtn.addEventListener("click", function () {
+            const text = stepInput.value.trim();
+            if (!text) return;
+            if (!Array.isArray(evt.checklist)) evt.checklist = [];
+            evt.checklist.push({ text: text, done: false });
+            saveEvents();
+            renderAgenda();
+          });
+          addStepRow.appendChild(stepInput);
+          addStepRow.appendChild(addStepBtn);
+          checklistBox.appendChild(addStepRow);
+          card.appendChild(checklistBox);
+
           const actions = document.createElement("div");
-          actions.className = "agenda-actions";
+          actions.className = "event-actions";
 
           const toggleBtn = document.createElement("button");
           toggleBtn.type = "button";
-          toggleBtn.textContent = evt.completed ? "Undo" : "Mark Done";
+          toggleBtn.className = "small";
+          toggleBtn.textContent = evt.completed ? "Mark Incomplete" : "Mark Done";
           toggleBtn.addEventListener("click", function () {
             evt.completed = !evt.completed;
             saveEvents();
-            renderCalendar();
-            renderAgenda();
+            renderAll();
           });
 
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn-delete";
-          delBtn.textContent = "Delete";
-          delBtn.addEventListener("click", function () {
-            events = events.filter(function (item) {
-              return item.id !== evt.id;
-            });
+          const deleteBtn = document.createElement("button");
+          deleteBtn.type = "button";
+          deleteBtn.className = "small danger";
+          deleteBtn.textContent = "Delete";
+          deleteBtn.addEventListener("click", function () {
+            events = events.filter(function (e) { return e.id !== evt.id; });
             saveEvents();
-            renderCalendar();
-            renderAgenda();
+            renderAll();
           });
 
           actions.appendChild(toggleBtn);
-          actions.appendChild(delBtn);
+          actions.appendChild(deleteBtn);
           card.appendChild(actions);
+
           agendaList.appendChild(card);
         });
       }
 
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        const title = titleInput.value.trim();
-        const date = dateInput.value;
-
-        if (!title) {
-          formError.textContent = "Please enter an event title.";
-          formError.hidden = false;
-          return;
-        }
-        if (!date) {
-          formError.textContent = "Please select a valid date.";
-          formError.hidden = false;
-          return;
-        }
-
-        formError.hidden = true;
-        events.push({
-          id: `evt_${Date.now()}`,
-          title: title,
-          date: date,
-          category: categoryInput.value,
-          priority: priorityInput.value,
-          notes: notesInput.value.trim(),
-          completed: false,
-          checklist: [],
-          recurrence: "none"
-        });
-
-        saveEvents();
-        selectedDate = date;
-        titleInput.value = "";
-        notesInput.value = "";
+      function renderAll() {
+        renderTodayStrip();
         renderCalendar();
         renderAgenda();
-      });
+      }
 
-      document.getElementById("prev-month").addEventListener("click", function () {
-        currentMonth -= 1;
-        if (currentMonth < 0) {
-          currentMonth = 11;
-          currentYear -= 1;
-        }
-        renderCalendar();
-      });
-
-      document.getElementById("next-month").addEventListener("click", function () {
-        currentMonth += 1;
-        if (currentMonth > 11) {
-          currentMonth = 0;
-          currentYear += 1;
-        }
-        renderCalendar();
-      });
-
-      filterButtons.forEach(function (btn) {
+      document.querySelectorAll("[data-filter]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          filterButtons.forEach(function (b) {
+          document.querySelectorAll("[data-filter]").forEach(function (b) {
             b.classList.remove("active");
           });
           btn.classList.add("active");
-          activeFilter = btn.dataset.filter;
+          currentFilter = btn.getAttribute("data-filter");
           renderCalendar();
           renderAgenda();
         });
       });
 
-document.getElementById("export-json").addEventListener("click", function () {
+      document.getElementById("prev-month").addEventListener("click", function () {
+        viewMonth--;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear--;
+        }
+        renderCalendar();
+      });
+
+      document.getElementById("next-month").addEventListener("click", function () {
+        viewMonth++;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear++;
+        }
+        renderCalendar();
+      });
+
+      document.getElementById("today-btn").addEventListener("click", function () {
+        const t = new Date();
+        viewYear = t.getFullYear();
+        viewMonth = t.getMonth();
+        selectedDate = formatDate(t);
+        eventDateInput.value = selectedDate;
+        renderAll();
+      });
+
+      eventForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const title = document.getElementById("event-title").value.trim();
+        const date = document.getElementById("event-date").value;
+        const category = document.getElementById("event-category").value;
+        const priority = document.getElementById("event-priority").value;
+        const recurrence = document.getElementById("event-recurrence").value;
+        const notes = document.getElementById("event-notes").value.trim();
+
+        if (!title || !date) return;
+
+        events.push({
+          id: "evt_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          title: title,
+          date: date,
+          category: category,
+          priority: priority,
+          notes: notes,
+          completed: false,
+          checklist: [],
+          recurrence: recurrence
+        });
+
+        saveEvents();
+        selectedDate = date;
+        const d = parseDateStr(date);
+        viewYear = d.getFullYear();
+        viewMonth = d.getMonth();
+        eventForm.reset();
+        eventDateInput.value = selectedDate;
+        renderAll();
+      });
+
+      document.getElementById("export-json").addEventListener("click", function () {
         const dataStr = JSON.stringify(events, null, 2);
         const blob = new Blob([dataStr], { type: "application/json" });
         const url = URL.createObjectURL(blob);
@@ -804,8 +1086,7 @@ document.getElementById("export-json").addEventListener("click", function () {
             }
             events = parsed;
             saveEvents();
-            renderCalendar();
-            renderAgenda();
+            renderAll();
             alert(`Imported ${events.length} event(s) successfully.`);
           } catch {
             alert("Could not parse JSON file. Please check that it is a valid backup.");
@@ -813,9 +1094,49 @@ document.getElementById("export-json").addEventListener("click", function () {
         };
         reader.readAsText(file);
       });
-      
-      renderCalendar();
-      renderAgenda();
+
+      document.getElementById("export-ics").addEventListener("click", function () {
+        if (events.length === 0) {
+          alert("No events to export.");
+          return;
+        }
+        const lines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Student Leader Dual Calendar//EN"
+        ];
+        events.forEach(function (evt) {
+          const dt = evt.date.replace(/-/g, "");
+          lines.push("BEGIN:VEVENT");
+          lines.push("UID:" + evt.id + "@student-leader-calendar");
+          lines.push("DTSTART;VALUE=DATE:" + dt);
+          lines.push("SUMMARY:" + (evt.category === "school" ? "[School] " : "[Leader] ") + evt.title);
+          if (evt.notes) {
+            lines.push("DESCRIPTION:" + evt.notes.replace(/\r?\n/g, "\\n"));
+          }
+          if (evt.recurrence === "weekly") {
+            lines.push("RRULE:FREQ=WEEKLY");
+          }
+          lines.push("END:VEVENT");
+        });
+        lines.push("END:VCALENDAR");
+
+        const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `student-leader-calendar-${formatDate(new Date())}.ics`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("print-btn").addEventListener("click", function () {
+        window.print();
+      });
+
+      renderAll();
     })();
   </script>
 </body>
