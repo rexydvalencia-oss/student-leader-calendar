@@ -63,6 +63,17 @@
       display: flex;
       gap: 8px;
     }
+    
+    .backup-group {
+   display: flex;
+   gap: 8px;
+ }
+
+ @media print {
+   .backup-group {
+     display: none !important;
+   }
+ }
 
     button {
       font-family: inherit;
@@ -375,6 +386,13 @@
         <button class="filter-btn" data-filter="school">School</button>
         <button class="filter-btn" data-filter="leader">Student Leader</button>
       </div>
+
+      <div class="backup-group" role="group" aria-label="Data Backup">
+        <button id="export-json" type="button">Export JSON</button>
+        <button id="import-json-btn" type="button">Import JSON</button>
+        <input id="import-json-input" type="file" accept=".json,application/json" hidden />
+      </div>
+      
     </header>
 
     <main class="layout">
@@ -680,6 +698,61 @@
         });
       });
 
+document.getElementById("export-json").addEventListener("click", function () {
+        const dataStr = JSON.stringify(events, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `calendar-backup-${formatDate(new Date())}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      const importInput = document.getElementById("import-json-input");
+      document.getElementById("import-json-btn").addEventListener("click", function () {
+        importInput.value = "";
+        importInput.click();
+      });
+
+      importInput.addEventListener("change", function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          try {
+            const parsed = JSON.parse(event.target.result);
+            if (!Array.isArray(parsed)) {
+              alert("Invalid backup file: expected a JSON array of events.");
+              return;
+            }
+            const valid = parsed.every(function (item) {
+              return (
+                item &&
+                typeof item.title === "string" &&
+                typeof item.date === "string" &&
+                (item.category === "school" || item.category === "leader")
+              );
+            });
+            if (!valid) {
+              alert("Invalid backup file: one or more events are missing required fields.");
+              return;
+            }
+            events = parsed;
+            saveEvents();
+            renderCalendar();
+            renderAgenda();
+            alert(`Imported ${events.length} event(s) successfully.`);
+          } catch {
+            alert("Could not parse JSON file. Please check that it is a valid backup.");
+          }
+        };
+        reader.readAsText(file);
+      });
+      
       renderCalendar();
       renderAgenda();
     })();
