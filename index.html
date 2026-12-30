@@ -538,6 +538,15 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
       }
 
+function hasConflictOnDate(dateStr) {
+     const dayAll = events.filter(function (evt) {
+       return evt.date === dateStr;
+     });
+     const hasSchool = dayAll.some(function (evt) { return evt.category === "school"; });
+     const hasLeader = dayAll.some(function (evt) { return evt.category === "leader"; });
+     return hasSchool && hasLeader;
+   }
+      
       function getFilteredEventsForDate(dateStr) {
         return events.filter(function (evt) {
           if (evt.date !== dateStr) return false;
@@ -571,10 +580,22 @@
           if (dateStr === todayStr) cell.classList.add("today");
           if (dateStr === selectedDate) cell.classList.add("selected");
 
-          const dayNum = document.createElement("div");
-          dayNum.className = "day-number";
-          dayNum.textContent = String(day);
-          cell.appendChild(dayNum);
+         const headerRow = document.createElement("div");
+       headerRow.className = "day-header-row";
+
+       const dayNum = document.createElement("div");
+       dayNum.className = "day-number";
+       dayNum.textContent = String(day);
+       headerRow.appendChild(dayNum);
+
+       if (hasConflictOnDate(dateStr)) {
+         const badge = document.createElement("span");
+         badge.className = "conflict-badge";
+         badge.textContent = "Conflict";
+         headerRow.appendChild(badge);
+       }
+
+       cell.appendChild(headerRow);
 
           const dayEvents = getFilteredEventsForDate(dateStr);
           dayEvents.forEach(function (evt) {
@@ -598,6 +619,13 @@
       function renderAgenda() {
         agendaHeading.textContent = `Agenda for ${selectedDate}`;
         agendaList.textContent = "";
+if (hasConflictOnDate(selectedDate)) {
+       const banner = document.createElement("div");
+       banner.className = "conflict-banner";
+       banner.textContent = "Schedule conflict: this date has both School and Student Leader events.";
+       agendaList.appendChild(banner);
+     }
+        
 
         const dayEvents = getFilteredEventsForDate(selectedDate);
         if (dayEvents.length === 0) {
