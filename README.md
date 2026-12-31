@@ -32,3 +32,12 @@ Events are stored as a JSON array in `localStorage` under `dual_calendar_events_
   "checklist": [],
   "recurrence": "none"
 }
+
+
+## Testing & Edge-Case Audit
+
+* **Conflict Detection Under Active Filters:** Verified that dates containing both a `School` and a `Student Leader` event retain the red conflict badge and agenda warning banner even when filtered to a single category.
+* **Malformed JSON Import Guard:** Tested importing a corrupt `bad.json` file; confirmed the parser catches the error, alerts the user, and preserves existing `localStorage` events without overwriting state.
+* **Weekly Recurrence & Countdowns:** Verified that weekly recurring events project across month boundaries and update correctly in the Top 3 Upcoming Countdowns strip when marked complete.
+* **Sub-task Checklist Persistence:** Confirmed that nested checklist items and completion checkboxes survive full browser reloads via `localStorage`.
+* **Print View Cleanup:** Verified via `@media print` that interactive controls, backup buttons, and the event creation form are hidden in print previews.
