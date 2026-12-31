@@ -3,50 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dual Calendar | VALENCIA REXY JR., D.</title>
+  <title>Dual Calendar — Valencia Rexy Jr., D.</title>
+  <meta name="description" content="Academic and student leadership schedule for Valencia Rexy Jr., D." />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <meta property="og:title" content="Dual Calendar — Valencia Rexy Jr., D." />
+  <meta property="og:description" content="Academic and student leadership schedule." />
+  <meta property="og:image" content="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #0b0d13;
-      --bg-surface: #121621;
-      --bg-elevated: #181d2b;
-      --bg-hover: #21283b;
-      --border: rgba(212, 175, 55, 0.26);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --gold-1: #f7e7a9;
-      --gold-2: #d4af37;
-      --gold-3: #aa8222;
-      --school-color: #38bdf8;
-      --school-bg: rgba(56, 189, 248, 0.14);
-      --leader-color: #c084fc;
-      --leader-bg: rgba(192, 132, 252, 0.14);
-      --danger: #f87171;
-      --success: #4ade80;
-      --warn: #fbbf24;
-      --radius: 12px;
-      --sidebar-w: 370px;
+      --bg: #0f1014;
+      --surface: #15171d;
+      --elevated: #1c1f27;
+      --hover: #232732;
+      --border: #282c38;
+      --border-strong: #3a3f4f;
+      --gold: #c9a84c;
+      --gold-soft: #e2c97e;
+      --gold-dim: rgba(201, 168, 76, 0.14);
+      --gold-border: rgba(201, 168, 76, 0.42);
+      --text: #e8e9ec;
+      --muted: #8b909e;
+      --school: #56b4e9;
+      --school-bg: rgba(86, 180, 233, 0.12);
+      --leader: #b392f0;
+      --leader-bg: rgba(179, 146, 240, 0.12);
+      --danger: #e06c75;
+      --success: #6ec48a;
+      --warn: #e0b354;
+      --radius: 8px;
+      --radius-sm: 6px;
+      --sidebar-w: 360px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    ::selection {
+      background: rgba(201, 168, 76, 0.28);
+      color: #fff;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c313e;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3d4354;
+    }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      color: var(--text-main);
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.14) 0%, transparent 44%),
-        radial-gradient(circle at 88% 92%, rgba(212, 175, 55, 0.11) 0%, transparent 48%),
-        radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.04) 0%, transparent 60%);
-      background-attachment: fixed;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
       min-height: 100vh;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ==================== INTRO PEEL OVERLAY ==================== */
     #intro-overlay {
       position: fixed;
       inset: 0;
@@ -54,9 +81,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at center, #141824 0%, #07090e 100%);
+      background: #0c0d10;
       perspective: 1400px;
-      transition: opacity 0.65s ease, visibility 0.65s ease;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
     }
     #intro-overlay.hidden {
       opacity: 0;
@@ -65,126 +92,129 @@
     }
     .peel-stage {
       position: relative;
-      width: 350px;
-      height: 400px;
+      width: 340px;
+      height: 390px;
       cursor: pointer;
     }
     .peel-back {
       position: absolute;
       inset: 0;
-      background: linear-gradient(145deg, #161b29, #0e111a);
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      border-radius: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 40px rgba(212, 175, 55, 0.2);
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 32px;
-      gap: 18px;
+      gap: 14px;
     }
     .peel-back h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 2.05rem;
-      letter-spacing: 0.04em;
-      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      letter-spacing: 0.01em;
     }
     .peel-back p {
-      color: var(--text-muted);
+      color: var(--muted);
       font-size: 0.9rem;
       line-height: 1.5;
     }
+    .peel-meta {
+      font-size: 0.78rem;
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      background: var(--gold-dim);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
     .lock-in-btn {
-      margin-top: 6px;
-      padding: 12px 30px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-2);
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(170, 130, 34, 0.18));
-      color: var(--gold-1);
-      font-family: 'Cinzel', serif;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      margin-top: 8px;
+      padding: 10px 24px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gold);
+      background: var(--gold-dim);
+      color: var(--gold-soft);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
       cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: background 0.15s ease;
     }
     .lock-in-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 26px rgba(212, 175, 55, 0.4);
+      background: rgba(201, 168, 76, 0.24);
     }
     .peel-sheet {
       position: absolute;
       inset: 0;
-      background: linear-gradient(160deg, #faf7ee 0%, #e5dcc3 100%);
-      color: #161820;
-      border-radius: 18px;
-      border-top: 22px solid #b88a1e;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
+      background: #f4f1ea;
+      color: #181a20;
+      border-radius: 10px;
+      border-top: 20px solid #9f7f2f;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       transform-origin: top center;
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
       backface-visibility: hidden;
     }
     .peel-rings {
       position: absolute;
-      top: -15px;
+      top: -14px;
       display: flex;
-      gap: 46px;
+      gap: 44px;
     }
     .peel-ring {
-      width: 12px;
-      height: 24px;
-      border-radius: 6px;
-      background: linear-gradient(180deg, #2b2b2b, #999, #1f1f1f);
-      box-shadow: 0 2px 4px rgba(0,0,0,0.45);
+      width: 11px;
+      height: 22px;
+      border-radius: 4px;
+      background: #2b2d34;
+      border: 1px solid #141519;
     }
     .peel-month {
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 0.26em;
-      color: #8f6b12;
+      letter-spacing: 0.24em;
+      color: #8c6d1f;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .peel-day {
-      font-family: 'Cinzel', serif;
-      font-size: 5.6rem;
-      font-weight: 800;
-      line-height: 1;
-      color: #181c28;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5.8rem;
+      font-weight: 700;
+      line-height: 0.95;
+      color: #16181f;
     }
     .peel-sub {
-      margin-top: 16px;
-      font-size: 0.8rem;
+      margin-top: 18px;
+      font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.14em;
-      color: #555a66;
+      color: #606470;
       text-transform: uppercase;
     }
     .peel-stage.peeled .peel-sheet {
-      transform: rotateX(118deg) translateY(-30px) scale(0.92);
+      transform: rotateX(118deg) translateY(-28px) scale(0.94);
       opacity: 0;
     }
 
-    /* ==================== HEADER ==================== */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 13, 19, 0.86);
-      backdrop-filter: blur(14px);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+      padding: 12px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
     .brand {
       display: flex;
@@ -192,89 +222,113 @@
       gap: 14px;
     }
     .brand-title h1 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
     }
     .creator-name {
-      font-family: 'Cinzel', serif;
-      font-size: 0.9rem;
-      font-weight: 800;
-      letter-spacing: 0.13em;
-      background: linear-gradient(120deg, var(--gold-1) 0%, var(--gold-2) 50%, var(--gold-3) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.32));
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-top: 2px;
     }
 
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
-    /* Gold-hinted gradient buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 13px;
-      font-size: 0.81rem;
-      font-weight: 600;
-      color: #f9f6ea;
-      border-radius: 9px;
-      border: 1px solid rgba(212, 175, 55, 0.38);
-      background: linear-gradient(135deg, #1d2436 0%, #171c2b 60%, rgba(212, 175, 55, 0.24) 100%);
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--elevated);
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
     .btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      border-color: var(--gold-1);
-      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.26);
-      background: linear-gradient(135deg, #252e45 0%, #1e2436 52%, rgba(212, 175, 55, 0.36) 100%);
+      background: var(--hover);
+      border-color: var(--border-strong);
     }
     .btn:disabled {
-      opacity: 0.4;
+      opacity: 0.38;
       cursor: not-allowed;
     }
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--elevated);
+      border-color: var(--border);
+      color: var(--text);
+    }
     .btn-gold {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.34) 0%, #2a2417 55%, rgba(247, 231, 169, 0.24) 100%);
-      border-color: rgba(212, 175, 55, 0.7);
-      color: var(--gold-1);
+      background: var(--gold-dim);
+      border-color: var(--gold-border);
+      color: var(--gold-soft);
+      font-weight: 600;
     }
-    .btn-undo {
-      background: linear-gradient(135deg, #1e293b 0%, #172030 62%, rgba(212, 175, 55, 0.25) 100%);
-    }
-    .btn-redo {
-      background: linear-gradient(135deg, #1f273d 0%, #181e30 62%, rgba(212, 175, 55, 0.25) 100%);
-    }
-    .btn-print {
-      background: linear-gradient(135deg, #262936 0%, #1a1d28 60%, rgba(212, 175, 55, 0.28) 100%);
+    .btn-gold:hover:not(:disabled) {
+      background: rgba(201, 168, 76, 0.22);
+      border-color: var(--gold);
     }
     .btn-lockdown {
-      background: linear-gradient(135deg, #43182a 0%, #261224 58%, rgba(212, 175, 55, 0.32) 100%);
-      border-color: rgba(248, 113, 113, 0.55);
-      color: #ffe4e6;
+      background: rgba(224, 108, 117, 0.1);
+      border-color: rgba(224, 108, 117, 0.35);
+      color: #f3b2b7;
+      font-weight: 600;
+    }
+    .btn-lockdown:hover:not(:disabled) {
+      background: rgba(224, 108, 117, 0.18);
+      border-color: rgba(224, 108, 117, 0.6);
     }
     .btn-lockdown.active {
-      background: linear-gradient(135deg, #881337 0%, #4c0519 56%, rgba(212, 175, 55, 0.48) 100%);
-      border-color: var(--gold-1);
-      box-shadow: 0 0 20px rgba(248, 113, 113, 0.38);
+      background: rgba(224, 108, 117, 0.24);
+      border-color: var(--danger);
+      color: #fff;
     }
 
-    /* ==================== LEFT SLIDE-OUT SIDEBAR ==================== */
+    kbd {
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      line-height: 1.3;
+    }
+    .btn-gold kbd {
+      color: var(--gold-soft);
+      border-color: rgba(201, 168, 76, 0.3);
+      background: rgba(201, 168, 76, 0.1);
+    }
+
     #sidebar-backdrop {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(5, 7, 12, 0.62);
-      backdrop-filter: blur(3px);
+      background: rgba(0, 0, 0, 0.55);
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
     }
     #sidebar-backdrop.open {
       opacity: 1;
@@ -287,14 +341,13 @@
       bottom: 0;
       z-index: 90;
       width: min(var(--sidebar-w), 92vw);
-      background: linear-gradient(180deg, #121622 0%, #0d1018 100%);
+      background: var(--surface);
       border-right: 1px solid var(--border);
-      box-shadow: 16px 0 48px rgba(0, 0, 0, 0.65);
       transform: translateX(-100%);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
-      padding: 20px 18px;
+      padding: 18px 16px;
       overflow-y: auto;
       gap: 20px;
     }
@@ -309,53 +362,56 @@
       padding-bottom: 12px;
     }
     .sidebar-header h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.05rem;
-      color: var(--gold-1);
-      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gold-soft);
     }
     .side-section h3 {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--gold-2);
-      margin-bottom: 10px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 8px;
     }
     .side-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--gold-2);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      margin-bottom: 7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
-    .side-card.school { border-left-color: var(--school-color); }
-    .side-card.leader { border-left-color: var(--leader-color); }
-    .side-card-title { font-size: 0.85rem; font-weight: 600; }
-    .side-card-meta { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .side-card.school { border-left-color: var(--school); }
+    .side-card.leader { border-left-color: var(--leader); }
+    .side-card-title { font-size: 0.84rem; font-weight: 500; }
+    .side-card-meta { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
     .countdown-pill {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--gold-1);
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      padding: 4px 8px;
-      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold-soft);
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      padding: 3px 7px;
+      border-radius: 4px;
       white-space: nowrap;
     }
+    .empty-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
 
-    /* ==================== MAIN WORKSPACE ==================== */
     main {
-      max-width: 1400px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 20px 24px 48px;
+      padding: 18px 24px 48px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .status-bar {
@@ -363,32 +419,32 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      background: rgba(18, 22, 33, 0.8);
+      gap: 12px;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 18px;
+      padding: 10px 14px;
     }
     .view-switcher {
       display: flex;
-      gap: 6px;
+      gap: 4px;
     }
     .view-btn.active {
-      border-color: var(--gold-2);
-      color: var(--gold-1);
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.32), #1f2433);
+      border-color: var(--gold-border);
+      color: var(--gold-soft);
+      background: var(--gold-dim);
     }
     .burnout-box {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      font-size: 0.78rem;
+      color: var(--muted);
     }
     .burnout-track {
-      width: 130px;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.08);
+      width: 120px;
+      height: 6px;
+      background: #232732;
       border-radius: 99px;
       overflow: hidden;
     }
@@ -396,8 +452,8 @@
       height: 100%;
       width: 0%;
       border-radius: 99px;
-      background: linear-gradient(90deg, var(--success), var(--warn), var(--danger));
-      transition: width 0.3s ease;
+      background: var(--success);
+      transition: width 0.25s ease, background 0.25s ease;
     }
 
     .cal-controls {
@@ -405,193 +461,237 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .month-label {
-      font-family: 'Cinzel', serif;
-      font-size: 1.4rem;
-      color: var(--gold-1);
-      letter-spacing: 0.05em;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.01em;
+      min-width: 170px;
+      text-align: center;
     }
     .filter-pills {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .pill {
-      padding: 6px 12px;
-      border-radius: 999px;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
       font-size: 0.78rem;
-      font-weight: 600;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      color: var(--text-muted);
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
       cursor: pointer;
     }
+    .pill:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
     .pill.active {
-      color: var(--text-main);
-      border-color: var(--gold-2);
-      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-soft);
+      border-color: var(--gold-border);
+      background: var(--gold-dim);
     }
 
-    /* ==================== MONTH / WEEK GRID ==================== */
     .calendar-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
     .weekday-header {
       text-align: center;
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 600;
       letter-spacing: 0.08em;
-      color: var(--gold-2);
+      color: var(--muted);
       padding: 6px 0;
       text-transform: uppercase;
     }
     .day-cell {
-      min-height: 122px;
-      background: rgba(18, 22, 33, 0.86);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 8px;
+      min-height: 118px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px;
       display: flex;
       flex-direction: column;
       gap: 5px;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.12s ease, background 0.12s ease;
     }
-    .day-cell.other-month { opacity: 0.35; }
+    .day-cell:hover {
+      border-color: var(--border-strong);
+    }
+    .day-cell.other-month {
+      opacity: 0.36;
+    }
     .day-cell.today {
-      border-color: var(--gold-2);
-      box-shadow: inset 0 0 18px rgba(212, 175, 55, 0.16);
+      border-color: var(--gold);
     }
-    .day-cell.heat-med { background: rgba(251, 191, 36, 0.08); }
-    .day-cell.heat-high { background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.38); }
-    .day-cell.drag-over { border-color: var(--gold-1); background: rgba(212, 175, 55, 0.16); }
+    .day-cell.heat-med {
+      background: rgba(224, 179, 84, 0.06);
+      border-color: rgba(224, 179, 84, 0.3);
+    }
+    .day-cell.heat-high {
+      background: rgba(224, 108, 117, 0.08);
+      border-color: rgba(224, 108, 117, 0.42);
+    }
+    .day-cell.drag-over {
+      border-color: var(--gold-soft);
+      background: var(--gold-dim);
+    }
     .day-num {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
       display: flex;
       justify-content: space-between;
+      align-items: center;
     }
-    .day-cell.today .day-num { color: var(--gold-1); }
+    .day-cell.today .day-num span:first-child {
+      color: var(--gold-soft);
+    }
 
     .event-chip {
       font-size: 0.73rem;
-      padding: 5px 7px;
-      border-radius: 6px;
+      padding: 4px 6px;
+      border-radius: 4px;
       cursor: grab;
-      border-left: 3px solid transparent;
+      border-left: 2px solid transparent;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 4px;
+      line-height: 1.25;
     }
-    .event-chip.school { background: var(--school-bg); border-left-color: var(--school-color); color: #e0f2fe; }
-    .event-chip.leader { background: var(--leader-bg); border-left-color: var(--leader-color); color: #f3e8ff; }
-    .event-chip.done { opacity: 0.45; text-decoration: line-through; }
+    .event-chip.school {
+      background: var(--school-bg);
+      border-left-color: var(--school);
+      color: #cfeaf9;
+    }
+    .event-chip.leader {
+      background: var(--leader-bg);
+      border-left-color: var(--leader);
+      color: #e4d8fb;
+    }
+    .event-chip.done {
+      opacity: 0.42;
+      text-decoration: line-through;
+    }
 
-    /* ==================== KANBAN BOARD ==================== */
     .kanban-board {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
     .kanban-col {
-      background: rgba(18, 22, 33, 0.86);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 12px;
       min-height: 360px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .kanban-col h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 0.92rem;
-      color: var(--gold-1);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
       letter-spacing: 0.06em;
-      border-bottom: 1px solid var(--border-subtle);
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
       display: flex;
       justify-content: space-between;
     }
     .kanban-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-left: 4px solid var(--gold-2);
-      border-radius: 9px;
-      padding: 11px 12px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 10px 11px;
       cursor: grab;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
-    .kanban-card.school { border-left-color: var(--school-color); }
-    .kanban-card.leader { border-left-color: var(--leader-color); }
-    .kanban-card.done { opacity: 0.55; text-decoration: line-through; }
+    .kanban-card.school { border-left-color: var(--school); }
+    .kanban-card.leader { border-left-color: var(--leader); }
+    .kanban-card.done { opacity: 0.5; text-decoration: line-through; }
 
-    /* ==================== EXAM LOCKDOWN PANEL ==================== */
     #lockdown-panel {
       display: none;
-      background: linear-gradient(145deg, rgba(28, 14, 24, 0.96), rgba(13, 16, 26, 0.98));
-      border: 1px solid rgba(212, 175, 55, 0.6);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 12px 44px rgba(0, 0, 0, 0.68), 0 0 32px rgba(212, 175, 55, 0.16);
+      background: var(--surface);
+      border: 1px solid rgba(224, 108, 117, 0.45);
+      border-radius: var(--radius);
+      padding: 18px;
     }
     body.lockdown-active #lockdown-panel { display: block; }
     body.lockdown-active .leader { display: none !important; }
     .lockdown-grid {
       display: grid;
-      grid-template-columns: 1.1fr 1fr 1.1fr;
-      gap: 18px;
+      grid-template-columns: 1.05fr 1fr 1.05fr;
+      gap: 14px;
       margin-top: 14px;
     }
     .lockdown-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 14px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+    .lockdown-box h3 {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
     }
     .timer-display {
-      font-family: 'Cinzel', serif;
-      font-size: 2.65rem;
-      color: var(--gold-1);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--gold-soft);
       text-align: center;
-      letter-spacing: 0.08em;
-      margin: 10px 0;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin: 6px 0;
     }
     .timer-status {
       text-align: center;
-      font-size: 0.76rem;
-      color: var(--gold-2);
-      letter-spacing: 0.08em;
+      font-size: 0.74rem;
+      color: var(--muted);
       text-transform: uppercase;
-      margin-bottom: 8px;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
     }
     .lockdown-scratch {
       width: 100%;
       min-height: 112px;
-      background: rgba(0, 0, 0, 0.38);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 10px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       resize: vertical;
     }
+    .lockdown-scratch:focus {
+      outline: none;
+      border-color: var(--gold-border);
+    }
 
-    /* ==================== MODAL ==================== */
     #event-modal {
       position: fixed;
       inset: 0;
       z-index: 120;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
@@ -600,58 +700,64 @@
     #event-modal.open { display: flex; }
     .modal-card {
       width: 100%;
-      max-width: 440px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
     .modal-card h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.15rem;
-      color: var(--gold-1);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gold-soft);
     }
     .field label {
       display: block;
       font-size: 0.76rem;
-      color: var(--text-muted);
+      color: var(--muted);
       margin-bottom: 4px;
     }
     .field input, .field select {
       width: 100%;
-      padding: 9px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-base);
-      color: var(--text-main);
-      font-size: 0.88rem;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--gold-border);
     }
 
     @media (max-width: 900px) {
       .kanban-board, .lockdown-grid { grid-template-columns: 1fr; }
       .calendar-grid { gap: 4px; }
-      .day-cell { min-height: 86px; padding: 5px; }
+      .day-cell { min-height: 84px; padding: 5px; }
     }
 
     @media print {
       header, .status-bar, #left-sidebar, #sidebar-backdrop, #intro-overlay, #lockdown-panel { display: none !important; }
       body { background: #fff; color: #000; }
       .day-cell { border: 1px solid #ccc; color: #000; background: #fff !important; }
+      .event-chip { color: #000 !important; background: #f2f2f2 !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. CALENDAR PEEL INTRO -->
   <div id="intro-overlay">
     <div class="peel-stage" id="peel-stage" onclick="openApp()">
       <div class="peel-back">
         <h2>Ready to lock in?</h2>
-        <p>Your dual academic and student leadership command center is staged and waiting.</p>
-        <button class="lock-in-btn" type="button">Enter Workspace</button>
+        <p>Academic and org schedule. Pick a lane and start.</p>
+        <div class="peel-meta" id="intro-countdown">Loading countdown...</div>
+        <button class="lock-in-btn" type="button">Open Calendar</button>
       </div>
       <div class="peel-sheet" id="peel-sheet">
         <div class="peel-rings">
@@ -666,125 +772,121 @@
     </div>
   </div>
 
-  <!-- 2. HEADER -->
   <header>
     <div class="brand">
-      <button class="btn btn-gold" id="open-agenda-btn" onclick="toggleSidebar(true)">Agenda &amp; Focus</button>
+      <button class="btn" id="open-agenda-btn" onclick="toggleSidebar(true)">Agenda <kbd>A</kbd></button>
       <div class="brand-title">
-        <h1>Dual Calendar Organizer</h1>
-        <div class="creator-name">VALENCIA REXY JR., D.</div>
+        <h1>Dual Calendar</h1>
+        <div class="creator-name">Valencia Rexy Jr., D.</div>
       </div>
     </div>
 
     <div class="toolbar">
-      <button class="btn btn-gold" onclick="openModal()">+ New Event</button>
-      <button class="btn btn-undo" id="undo-btn" onclick="undo()" disabled>Undo</button>
-      <button class="btn btn-redo" id="redo-btn" onclick="redo()" disabled>Redo</button>
-      <button class="btn btn-lockdown" id="lockdown-btn" onclick="toggleLockdown()">Exam Lockdown</button>
-      <button class="btn" onclick="exportJSON()">Export JSON</button>
-      <button class="btn" onclick="document.getElementById('import-file').click()">Import JSON</button>
+      <button class="btn btn-gold" onclick="openModal()">+ New Event <kbd>N</kbd></button>
+      <button class="btn btn-ghost" id="undo-btn" onclick="undo()" disabled>Undo <kbd>Z</kbd></button>
+      <button class="btn btn-ghost" id="redo-btn" onclick="redo()" disabled>Redo <kbd>Y</kbd></button>
+      <button class="btn btn-lockdown" id="lockdown-btn" onclick="toggleLockdown()">Exam Lockdown <kbd>L</kbd></button>
+      <button class="btn btn-ghost" onclick="exportJSON()">Export</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('import-file').click()">Import</button>
       <input type="file" id="import-file" accept=".json" hidden onchange="importJSON(event)" />
-      <button class="btn btn-print" onclick="window.print()">Print</button>
+      <button class="btn btn-ghost" onclick="window.print()">Print</button>
     </div>
   </header>
 
-  <!-- 3. LEFT SLIDE-OUT SIDEBAR -->
   <div id="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
   <aside id="left-sidebar">
     <div class="sidebar-header">
-      <h2>Command Agenda</h2>
-      <button class="btn" onclick="toggleSidebar(false)">Close</button>
+      <h2>Agenda</h2>
+      <button class="btn btn-ghost" onclick="toggleSidebar(false)">Close <kbd>Esc</kbd></button>
     </div>
 
     <div class="side-section">
-      <h3>Top 3 Weighted Countdowns</h3>
+      <h3>Coming Up Soon</h3>
       <div id="sidebar-countdowns"></div>
     </div>
 
     <div class="side-section">
-      <h3>Today's Schedule</h3>
+      <h3>Today</h3>
       <div id="sidebar-today"></div>
     </div>
 
     <div class="side-section">
-      <h3>Upcoming Agenda</h3>
+      <h3>Next Up</h3>
       <div id="sidebar-agenda"></div>
     </div>
   </aside>
 
-  <!-- 4. MAIN WORKSPACE -->
   <main>
     <section id="lockdown-panel">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
-          <h2 style="font-family:'Cinzel',serif; color:var(--gold-1); font-size:1.25rem;">Exam Lockdown Active</h2>
-          <p style="font-size:0.82rem; color:var(--text-muted);">Student Leader events are hidden so you can execute purely on academic deadlines.</p>
+          <h2 style="font-size:1.05rem; font-weight:600; color:#fff;">Exam Lockdown</h2>
+          <p style="font-size:0.8rem; color:var(--muted);">Org events are hidden so you can focus on coursework.</p>
         </div>
-        <button class="btn btn-lockdown active" onclick="toggleLockdown()">Exit Lockdown</button>
+        <button class="btn btn-lockdown active" onclick="toggleLockdown()">Exit Lockdown <kbd>L</kbd></button>
       </div>
       <div class="lockdown-grid">
         <div class="lockdown-box">
-          <h3 style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--gold-2);">Focus Timer</h3>
+          <h3>Focus Timer</h3>
           <div class="timer-display" id="timer-display">25:00</div>
           <div class="timer-status" id="timer-status">Ready</div>
           <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
             <button class="btn btn-gold" onclick="startTimer()">Start</button>
             <button class="btn" onclick="pauseTimer()">Pause</button>
-            <button class="btn" onclick="resetTimer()">Reset</button>
-            <button class="btn" onclick="setTimerMinutes(25)">25m</button>
-            <button class="btn" onclick="setTimerMinutes(50)">50m</button>
-            <button class="btn" onclick="setTimerMinutes(5)">5m Break</button>
+            <button class="btn btn-ghost" onclick="resetTimer()">Reset</button>
+            <button class="btn btn-ghost" onclick="setTimerMinutes(25)">25m</button>
+            <button class="btn btn-ghost" onclick="setTimerMinutes(50)">50m</button>
+            <button class="btn btn-ghost" onclick="setTimerMinutes(5)">5m</button>
           </div>
         </div>
         <div class="lockdown-box">
-          <h3 style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--gold-2); margin-bottom:8px;">Critical School Queue</h3>
+          <h3>Due Soon</h3>
           <div id="lockdown-queue"></div>
         </div>
         <div class="lockdown-box">
-          <h3 style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--gold-2); margin-bottom:8px;">Distraction Scratchpad</h3>
-          <textarea class="lockdown-scratch" id="lockdown-scratch" placeholder="Park distracting thoughts here so you stay locked in..."></textarea>
+          <h3>Scratchpad</h3>
+          <textarea class="lockdown-scratch" id="lockdown-scratch" placeholder="Dump stray thoughts here and keep going..."></textarea>
         </div>
       </div>
     </section>
 
     <div class="status-bar">
       <div class="view-switcher">
-        <button class="btn view-btn active" data-view="month" onclick="setView('month')">Month</button>
-        <button class="btn view-btn" data-view="week" onclick="setView('week')">Week</button>
-        <button class="btn view-btn" data-view="kanban" onclick="setView('kanban')">Kanban</button>
+        <button class="btn btn-ghost view-btn active" data-view="month" onclick="setView('month')">Month</button>
+        <button class="btn btn-ghost view-btn" data-view="week" onclick="setView('week')">Week</button>
+        <button class="btn btn-ghost view-btn" data-view="kanban" onclick="setView('kanban')">Kanban</button>
       </div>
       <div class="filter-pills">
-        <button class="pill active" data-filter="all" onclick="setFilter('all')">All Events</button>
+        <button class="pill active" data-filter="all" onclick="setFilter('all')">All</button>
         <button class="pill" data-filter="school" onclick="setFilter('school')">School</button>
         <button class="pill" data-filter="leader" onclick="setFilter('leader')">Student Leader</button>
       </div>
       <div class="burnout-box">
-        <span>Load Meter</span>
+        <span>14-Day Load</span>
         <div class="burnout-track"><div class="burnout-fill" id="burnout-fill"></div></div>
         <span id="burnout-label">0%</span>
       </div>
     </div>
 
     <div class="cal-controls">
-      <div style="display:flex; align-items:center; gap:10px;">
+      <div style="display:flex; align-items:center; gap:8px;">
         <button class="btn" onclick="shiftPeriod(-1)">Prev</button>
         <div class="month-label" id="period-label">December 2026</div>
         <button class="btn" onclick="shiftPeriod(1)">Next</button>
-        <button class="btn" onclick="goToday()">Today</button>
+        <button class="btn btn-ghost" onclick="goToday()">Today</button>
       </div>
     </div>
 
     <div id="calendar-mount"></div>
   </main>
 
-  <!-- 5. ADD / EDIT EVENT MODAL -->
   <div id="event-modal">
     <div class="modal-card">
       <h2 id="modal-title">New Event</h2>
       <input type="hidden" id="ev-id" />
       <div class="field">
         <label>Title</label>
-        <input type="text" id="ev-title" placeholder="e.g., Midterm Examination" />
+        <input type="text" id="ev-title" placeholder="e.g., Midterm Exam or EXIYD Meeting" />
       </div>
       <div class="field">
         <label>Date</label>
@@ -800,17 +902,17 @@
       <div class="field">
         <label>Priority Weight (1 = Low, 5 = Critical)</label>
         <select id="ev-weight">
-          <option value="1">1 - Low</option>
-          <option value="2">2 - Normal</option>
-          <option value="3" selected>3 - Medium</option>
-          <option value="4">4 - High</option>
-          <option value="5">5 - Critical</option>
+          <option value="1">1 — Low</option>
+          <option value="2">2 — Normal</option>
+          <option value="3" selected>3 — Medium</option>
+          <option value="4">4 — High</option>
+          <option value="5">5 — Critical</option>
         </select>
       </div>
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
-        <button class="btn" id="delete-ev-btn" style="margin-right:auto; color:#fca5a5;" onclick="deleteCurrentEvent()">Delete</button>
-        <button class="btn" onclick="closeModal()">Cancel</button>
-        <button class="btn btn-gold" onclick="saveEvent()">Save Event</button>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+        <button class="btn btn-ghost" id="delete-ev-btn" style="margin-right:auto; color:var(--danger);" onclick="deleteCurrentEvent()">Delete</button>
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-gold" onclick="saveEvent()">Save</button>
       </div>
     </div>
   </div>
@@ -822,10 +924,11 @@
     const todayISO = () => new Date().toISOString().split('T')[0];
 
     const defaultEvents = [
-      { id: '1', title: 'University Midterm Exam', date: '2027-01-25', category: 'school', weight: 5, done: false },
+      { id: '1', title: 'Midterm Exams', date: '2027-01-25', category: 'school', weight: 5, done: false },
       { id: '2', title: 'First Quiz', date: '2027-01-26', category: 'school', weight: 4, done: false },
-      { id: '3', title: 'EXIYD Officer Meeting', date: todayISO(), category: 'leader', weight: 3, done: false },
-      { id: '4', title: 'Lab Compilation Check', date: todayISO(), category: 'school', weight: 4, done: false }
+      { id: '3', title: 'Midterm Exams (Day 3)', date: '2027-01-27', category: 'school', weight: 5, done: false },
+      { id: '4', title: 'EXIYD Meeting', date: todayISO(), category: 'leader', weight: 3, done: false },
+      { id: '5', title: 'Lab Check', date: todayISO(), category: 'school', weight: 4, done: false }
     ];
 
     let events = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultEvents;
@@ -842,10 +945,27 @@
       return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
     }
 
+    function daysUntil(dateStr) {
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      const target = new Date(dateStr + 'T00:00:00');
+      return Math.round((target - now) / 86400000);
+    }
+
     (function initIntro() {
       const now = new Date();
       document.getElementById('peel-month').textContent = now.toLocaleString('en-US', { month: 'short' }).toUpperCase();
       document.getElementById('peel-day').textContent = String(now.getDate());
+
+      const midtermDays = daysUntil('2027-01-25');
+      const introMeta = document.getElementById('intro-countdown');
+      if (midtermDays > 0) {
+        introMeta.textContent = `${midtermDays} days until midterms (Jan 25–27)`;
+      } else if (midtermDays === 0) {
+        introMeta.textContent = 'Midterms start today';
+      } else {
+        introMeta.textContent = `${events.filter(e => !e.done).length} open items`;
+      }
+
       setTimeout(() => {
         document.getElementById('peel-stage').classList.add('peeled');
       }, 650);
@@ -855,7 +975,7 @@
       document.getElementById('peel-stage').classList.add('peeled');
       setTimeout(() => {
         document.getElementById('intro-overlay').classList.add('hidden');
-      }, 350);
+      }, 320);
     }
 
     function persist() {
@@ -887,8 +1007,10 @@
     }
 
     function toggleSidebar(open) {
-      document.getElementById('left-sidebar').classList.toggle('open', open);
-      document.getElementById('sidebar-backdrop').classList.toggle('open', open);
+      const sb = document.getElementById('left-sidebar');
+      const next = typeof open === 'boolean' ? open : !sb.classList.contains('open');
+      sb.classList.toggle('open', next);
+      document.getElementById('sidebar-backdrop').classList.toggle('open', next);
     }
 
     function toggleLockdown() {
@@ -928,12 +1050,6 @@
       });
     }
 
-    function daysUntil(dateStr) {
-      const now = new Date(); now.setHours(0, 0, 0, 0);
-      const target = new Date(dateStr + 'T00:00:00');
-      return Math.round((target - now) / 86400000);
-    }
-
     function renderSidebar() {
       const active = filteredEvents().filter(e => !e.done);
       const today = todayISO();
@@ -945,13 +1061,13 @@
       document.getElementById('sidebar-countdowns').innerHTML = top3.length
         ? top3.map(e => {
             const d = daysUntil(e.date);
-            const label = d === 0 ? 'Today' : `${d}d left`;
+            const label = d === 0 ? 'Today' : `${d}d`;
             return `<div class="side-card ${e.category}">
-              <div><div class="side-card-title">${escapeHtml(e.title)}</div><div class="side-card-meta">Weight ${e.weight} &middot; ${e.date}</div></div>
+              <div><div class="side-card-title">${escapeHtml(e.title)}</div><div class="side-card-meta">W${e.weight} &middot; ${e.date}</div></div>
               <span class="countdown-pill">${label}</span>
             </div>`;
           }).join('')
-        : '<p style="font-size:0.8rem;color:var(--text-muted);">No upcoming weighted targets.</p>';
+        : '<p class="empty-note">Nothing urgent coming up.</p>';
 
       const todays = active.filter(e => e.date === today);
       document.getElementById('sidebar-today').innerHTML = todays.length
@@ -959,14 +1075,14 @@
             <div><div class="side-card-title">${escapeHtml(e.title)}</div><div class="side-card-meta">${e.category === 'school' ? 'School' : 'Student Leader'}</div></div>
             <button class="btn" onclick="event.stopPropagation(); toggleDone('${e.id}')">Done</button>
           </div>`).join('')
-        : '<p style="font-size:0.8rem;color:var(--text-muted);">Clear schedule for today.</p>';
+        : '<p class="empty-note">Nothing due today.</p>';
 
       const upcoming = [...active].filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 8);
       document.getElementById('sidebar-agenda').innerHTML = upcoming.length
         ? upcoming.map(e => `<div class="side-card ${e.category}" onclick="openModal('${e.id}')" style="cursor:pointer;">
-            <div><div class="side-card-title">${escapeHtml(e.title)}</div><div class="side-card-meta">${e.date} &middot; Weight ${e.weight}</div></div>
+            <div><div class="side-card-title">${escapeHtml(e.title)}</div><div class="side-card-meta">${e.date} &middot; W${e.weight}</div></div>
           </div>`).join('')
-        : '<p style="font-size:0.8rem;color:var(--text-muted);">Agenda is clear.</p>';
+        : '<p class="empty-note">No upcoming items.</p>';
     }
 
     function renderLockdownQueue() {
@@ -976,10 +1092,10 @@
         .slice(0, 4);
       document.getElementById('lockdown-queue').innerHTML = list.length
         ? list.map(e => `<div class="side-card school" style="margin-bottom:6px;">
-            <div><div class="side-card-title">${escapeHtml(e.title)}</div><div class="side-card-meta">${e.date} &middot; Weight ${e.weight}</div></div>
+            <div><div class="side-card-title">${escapeHtml(e.title)}</div><div class="side-card-meta">${e.date} &middot; W${e.weight}</div></div>
             <button class="btn" onclick="toggleDone('${e.id}')">Done</button>
           </div>`).join('')
-        : '<p style="font-size:0.8rem;color:var(--text-muted);">All critical school tasks cleared.</p>';
+        : '<p class="empty-note">All school tasks cleared.</p>';
     }
 
     function renderBurnout() {
@@ -987,7 +1103,9 @@
         .filter(e => !e.done && daysUntil(e.date) >= 0 && daysUntil(e.date) <= 14)
         .reduce((sum, e) => sum + Number(e.weight || 1), 0);
       const pct = Math.min(100, Math.round((pendingWeight / 25) * 100));
-      document.getElementById('burnout-fill').style.width = pct + '%';
+      const fill = document.getElementById('burnout-fill');
+      fill.style.width = pct + '%';
+      fill.style.background = pct >= 75 ? 'var(--danger)' : pct >= 45 ? 'var(--warn)' : 'var(--success)';
       document.getElementById('burnout-label').textContent = pct + '%';
     }
 
@@ -997,7 +1115,7 @@
       const today = todayISO();
 
       if (currentView === 'kanban') {
-        document.getElementById('period-label').textContent = 'Kanban Board';
+        document.getElementById('period-label').textContent = 'Kanban';
         const todo = list.filter(e => !e.done && e.date !== today);
         const inProg = list.filter(e => !e.done && e.date === today);
         const done = list.filter(e => e.done);
@@ -1007,15 +1125,15 @@
             <h3><span>${title}</span><span>${items.length}</span></h3>
             ${items.map(e => `
               <div class="kanban-card ${e.category} ${e.done ? 'done' : ''}" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${e.id}')" onclick="openModal('${e.id}')">
-                <div style="font-size:0.88rem;font-weight:600;">${escapeHtml(e.title)}</div>
-                <div style="font-size:0.74rem;color:var(--text-muted);">${e.date} &middot; Weight ${e.weight}</div>
+                <div style="font-size:0.86rem;font-weight:500;">${escapeHtml(e.title)}</div>
+                <div style="font-size:0.73rem;color:var(--muted);">${e.date} &middot; W${e.weight}</div>
               </div>
             `).join('')}
           </div>`;
         mount.innerHTML = `<div class="kanban-board">
-          ${colHTML('To Do / Upcoming', todo, 'todo')}
-          ${colHTML('Today / In Progress', inProg, 'today')}
-          ${colHTML('Completed', done, 'done')}
+          ${colHTML('Upcoming', todo, 'todo')}
+          ${colHTML('Today', inProg, 'today')}
+          ${colHTML('Done', done, 'done')}
         </div>`;
         return;
       }
@@ -1057,12 +1175,12 @@
               ondragover="event.preventDefault(); this.classList.add('drag-over')"
               ondragleave="this.classList.remove('drag-over')"
               ondrop="this.classList.remove('drag-over'); handleDayDrop(event, '${iso}')">
-            <div class="day-num"><span>${date.getDate()}</span>${weightSum >= 8 ? '<span style="color:#fca5a5;">!</span>' : ''}</div>
+            <div class="day-num"><span>${date.getDate()}</span>${weightSum >= 8 ? '<span style="color:var(--danger);">!</span>' : ''}</div>
             ${dayEvents.map(e => `<div class="event-chip ${e.category} ${e.done ? 'done' : ''}"
                 draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${e.id}')"
                 onclick="openModal('${e.id}')">
               <span>${escapeHtml(e.title)}</span>
-              <span style="opacity:0.75;">W${e.weight}</span>
+              <span style="opacity:0.7;">W${e.weight}</span>
             </div>`).join('')}
           </div>`;
         }).join('')}
@@ -1135,6 +1253,7 @@
         delBtn.style.display = 'none';
       }
       modal.classList.add('open');
+      setTimeout(() => document.getElementById('ev-title').focus(), 50);
     }
 
     function closeModal() {
@@ -1148,7 +1267,7 @@
       const category = document.getElementById('ev-cat').value;
       const weight = Number(document.getElementById('ev-weight').value);
       if (!title || !date) {
-        alert('Please provide both a title and a date.');
+        alert('Add a title and a date first.');
         return;
       }
       pushHistory();
@@ -1196,7 +1315,7 @@
           persist();
           renderAll();
         } catch {
-          alert('Invalid JSON file. Please select a valid backup.');
+          alert('That file is not a valid backup JSON.');
         }
         event.target.value = '';
       };
@@ -1213,7 +1332,7 @@
       pauseTimer();
       timerDuration = mins * 60;
       timerSeconds = timerDuration;
-      document.getElementById('timer-status').textContent = `${mins} min preset`;
+      document.getElementById('timer-status').textContent = `${mins} min`;
       updateTimerDisplay();
     }
 
@@ -1226,7 +1345,7 @@
           updateTimerDisplay();
         } else {
           pauseTimer();
-          document.getElementById('timer-status').textContent = 'Session Complete';
+          document.getElementById('timer-status').textContent = 'Done';
         }
       }, 1000);
     }
@@ -1249,6 +1368,41 @@
     const scratchEl = document.getElementById('lockdown-scratch');
     scratchEl.value = localStorage.getItem(SCRATCH_KEY) || '';
     scratchEl.addEventListener('input', () => localStorage.setItem(SCRATCH_KEY, scratchEl.value));
+
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+        if (e.key === 'Escape') closeModal();
+        return;
+      }
+      if (!document.getElementById('intro-overlay').classList.contains('hidden')) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openApp();
+        }
+        return;
+      }
+      const key = e.key.toLowerCase();
+      if (key === 'escape') {
+        closeModal();
+        toggleSidebar(false);
+      } else if (key === 'n') {
+        e.preventDefault();
+        openModal();
+      } else if (key === 'a') {
+        toggleSidebar();
+      } else if (key === 'l') {
+        toggleLockdown();
+      } else if ((e.ctrlKey || e.metaKey) && key === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) redo();
+        else undo();
+      } else if (key === 'z' && !e.ctrlKey && !e.metaKey) {
+        undo();
+      } else if (key === 'y' && !e.ctrlKey && !e.metaKey) {
+        redo();
+      }
+    });
 
     function renderAll() {
       renderSidebar();
